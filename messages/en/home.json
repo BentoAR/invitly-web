@@ -384,6 +384,21 @@
         ]
       }
     ],
+    "corporate": {
+      "name": "Corporate",
+      "pricing": "Custom quote per event",
+      "description": "For companies and event agencies that need a custom invitation and an RSVP process tailored to the event.",
+      "cta": "Get a quote on WhatsApp",
+      "whatsappMessage": "Hi, I'd like a quote for Bento's Corporate plan for an event.",
+      "features": [
+        "Invitation designed to match your brand",
+        "Custom RSVP questions",
+        "ID verification against your guest list",
+        "Configurable number of additional guests",
+        "Guest import and personal invitation links",
+        "RSVP reports"
+      ]
+    },
     "featuredBadge": "Most popular",
     "footer": {
       "line1": "One payment per event, no monthly fees",
