@@ -389,7 +389,10 @@
       "pricing": "Cotización por evento",
       "description": "Para empresas y productoras que necesitan una invitación a medida y un flujo de confirmación adaptado al evento.",
       "cta": "Cotizar por WhatsApp",
+      "enterpriseCta": "Ver Bento Empresas",
       "whatsappMessage": "Hola, quiero cotizar el plan Corporativo de Bento para un evento.",
+      "supportTitle": "Soporte premium",
+      "supportDescription": "Acompañamos a tu equipo en la puesta en marcha. Les mostramos cómo usar Bento, cargar invitados y seguir las confirmaciones.",
       "features": [
         "Invitación diseñada con la identidad de tu marca",
         "Preguntas personalizadas al confirmar asistencia",
