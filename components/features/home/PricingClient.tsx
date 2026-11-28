@@ -297,7 +297,7 @@ export default function PricingClient({
             <AgencyContactCta
               location="pricing_corporate"
               message={corporate("whatsappMessage")}
-              className={cn(buttonVariants(), "mt-4 min-h-11 w-full text-neutral-950 sm:w-auto")}
+              className={cn(buttonVariants(), "mt-4 min-h-11 w-full text-white sm:w-auto")}
             >
               <MessageCircle aria-hidden="true" />
               {corporate("cta")}
