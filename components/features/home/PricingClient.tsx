@@ -2,11 +2,13 @@
 
 import { useEffect, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
-import { Check, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Check, MessageCircle, X } from "lucide-react";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { AgencyContactCta } from "@/components/features/agencias/AgencyContactCta";
 import Link from "next/link";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { analytics } from "@/utils/analytics";
+import { cn } from "@/utils/shadcn";
 
 interface PlanFeature {
   label: string;
@@ -48,6 +50,8 @@ export default function PricingClient({
   footer,
 }: PricingClientProps) {
   const locale = useLocale();
+  const corporate = useTranslations("Pricing.corporate");
+  const corporateFeatures = corporate.raw("features") as string[];
   const sectionRef = useRef<HTMLElement>(null);
   const leftOverlayRef = useRef<HTMLDivElement>(null);
   const rightOverlayRef = useRef<HTMLDivElement>(null);
@@ -284,6 +288,30 @@ export default function PricingClient({
             </div>
           ))}
         </div>
+
+        <article aria-labelledby="corporate-plan-title" className="mt-6 grid gap-6 rounded-2xl border border-border/60 bg-background/85 p-5 sm:p-7 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] md:items-center lg:gap-10">
+          <div>
+            <h3 id="corporate-plan-title" className="font-display text-2xl font-semibold tracking-tight">{corporate("name")}</h3>
+            <p className="mt-1 text-sm font-semibold">{corporate("pricing")}</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{corporate("description")}</p>
+            <AgencyContactCta
+              location="pricing_corporate"
+              message={corporate("whatsappMessage")}
+              className={cn(buttonVariants(), "mt-4 min-h-11 w-full text-neutral-950 sm:w-auto")}
+            >
+              <MessageCircle aria-hidden="true" />
+              {corporate("cta")}
+            </AgencyContactCta>
+          </div>
+          <ul className="grid gap-2.5 text-sm">
+            {corporateFeatures.map((feature) => (
+              <li key={feature} className="flex items-start gap-2">
+                <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                {feature}
+              </li>
+            ))}
+          </ul>
+        </article>
 
         <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-4 text-sm text-muted-foreground text-center">
           <span>{footer.line1}</span>
