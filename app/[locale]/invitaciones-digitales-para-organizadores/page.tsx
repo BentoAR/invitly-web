@@ -4,14 +4,18 @@ import {
   ArrowRight,
   ArrowUpRight,
   ClipboardList,
+  ListChecks,
   MessageCircle,
   Palette,
+  ScanLine,
   Sparkles,
+  Ticket,
 } from "lucide-react";
 import { AgencyContactCta } from "@/components/features/agencias/AgencyContactCta";
 import { DotGrid, MeshGradient } from "@/components/features/empresas/BackgroundPatterns";
 import { Container } from "@/components/shared/Container";
 import { siteConfig } from "@/src/utils/metadata";
+import { AccreditationDemo } from "./AccreditationDemo";
 
 const title = "Invitaciones digitales para productoras y event planners";
 const description = "Invitaciones digitales para productoras, organizadores de eventos y wedding planners. Adaptamos un diseño o creamos uno nuevo según lo que necesite cada cliente.";
@@ -62,6 +66,27 @@ const benefitPlacement = [
   "md:col-start-2 md:row-start-2",
   "md:col-start-1 md:row-start-3 md:col-span-2",
 ] as const;
+
+const entryControlHighlights = [
+  {
+    icon: Ticket,
+    title: "Pases personales",
+    description:
+      "Al confirmar, cada invitado habilitado puede descargar su pase desde la invitación.",
+  },
+  {
+    icon: ScanLine,
+    title: "Ingreso desde el celular",
+    description:
+      "Escaneá el QR o buscá por nombre si alguien llega sin su pase.",
+  },
+  {
+    icon: ListChecks,
+    title: "Registro de entradas",
+    description:
+      "Mirá quién ya entró y quién falta, con la hora y la puerta de cada ingreso.",
+  },
+];
 
 const steps = [
   {
@@ -151,6 +176,36 @@ export default async function ProfesionalesDeEventosPage({
             <h2 className="text-3xl font-bold tracking-tight md:text-5xl">Eventos corporativos y celebraciones</h2>
             <p className="mt-5 text-base leading-relaxed text-neutral-400 md:text-lg">Trabajamos con productoras, organizadores de eventos y planners. Podés sumarnos para lanzamientos, convenciones, eventos internos, bodas y otras celebraciones. Una invitación puede ser el primer contacto con el evento y, al mismo tiempo, el lugar donde el invitado encuentra todo lo que necesita para asistir.</p>
           </div>
+        </Container>
+      </section>
+
+      <section id="acreditacion-qr" aria-labelledby="acreditacion-qr-title" className="scroll-mt-16 bg-neutral-900/60 py-20 md:py-24">
+        <Container>
+          <div id="control-de-ingreso" className="grid scroll-mt-20 items-center gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+            <div>
+              <span className="mb-4 inline-block rounded-full border border-[#ffa459]/20 bg-[#ffa459]/10 px-3 py-1 text-xs font-semibold tracking-widest text-[#ffa459] uppercase">Próximamente</span>
+              <h2 id="acreditacion-qr-title" className="text-3xl font-bold tracking-tight md:text-5xl">Acreditación QR</h2>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-400 md:text-lg">Usá la misma lista de invitados para gestionar las confirmaciones y organizar el ingreso al evento.</p>
+              <AgencyContactCta
+                location="agencias_control_ingreso"
+                className="mt-7 inline-flex h-12 items-center gap-2 rounded-xl bg-[#ffa459] px-6 font-semibold text-neutral-950 transition-colors hover:bg-[#ff8a3d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffa459]"
+              >
+                Consultar por acreditación <ArrowUpRight size={17} aria-hidden="true" />
+              </AgencyContactCta>
+            </div>
+            <AccreditationDemo />
+          </div>
+          <ul className="relative isolate mx-auto mt-14 grid max-w-5xl justify-items-center gap-9 text-center sm:mt-16 sm:grid-cols-3 sm:gap-5 sm:before:absolute sm:before:inset-x-1/6 sm:before:top-8 sm:before:-z-10 sm:before:border-t sm:before:border-dashed sm:before:border-[#ffa459]/30">
+            {entryControlHighlights.map(({ icon: Icon, title, description }) => (
+              <li key={title} className="w-full">
+                <span className="mx-auto mb-4 grid size-16 place-items-center rounded-full border border-[#ffa459]/25 bg-linear-to-b from-[#2d2119] to-[#191513] text-[#ffa459] shadow-[0_0_28px_-12px_#ffa45965]">
+                  <Icon size={28} strokeWidth={1.7} aria-hidden="true" />
+                </span>
+                <h3 className="text-lg font-semibold tracking-tight text-white">{title}</h3>
+                <p className="mx-auto mt-1.5 max-w-[28ch] text-sm leading-relaxed text-neutral-400">{description}</p>
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
