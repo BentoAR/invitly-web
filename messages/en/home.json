@@ -389,7 +389,10 @@
       "pricing": "Custom quote per event",
       "description": "For companies and event agencies that need a custom invitation and an RSVP process tailored to the event.",
       "cta": "Get a quote on WhatsApp",
+      "enterpriseCta": "See Bento for Businesses",
       "whatsappMessage": "Hi, I'd like a quote for Bento's Corporate plan for an event.",
+      "supportTitle": "Premium support",
+      "supportDescription": "We help your team get started. We show them how to use Bento, add guests, and track RSVPs.",
       "features": [
         "Invitation designed to match your brand",
         "Custom RSVP questions",

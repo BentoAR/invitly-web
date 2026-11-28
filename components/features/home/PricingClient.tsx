@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
-import { Check, MessageCircle, X } from "lucide-react";
+import { ArrowRight, Check, Headset, MessageCircle, X } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { AgencyContactCta } from "@/components/features/agencias/AgencyContactCta";
 import Link from "next/link";
@@ -294,14 +294,24 @@ export default function PricingClient({
             <h3 id="corporate-plan-title" className="font-display text-2xl font-semibold tracking-tight">{corporate("name")}</h3>
             <p className="mt-1 text-sm font-semibold">{corporate("pricing")}</p>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{corporate("description")}</p>
-            <AgencyContactCta
-              location="pricing_corporate"
-              message={corporate("whatsappMessage")}
-              className={cn(buttonVariants(), "mt-4 min-h-11 w-full text-white sm:w-auto")}
-            >
-              <MessageCircle aria-hidden="true" />
-              {corporate("cta")}
-            </AgencyContactCta>
+            <div className="mt-4 grid gap-2 sm:flex sm:flex-wrap">
+              <AgencyContactCta
+                location="pricing_corporate"
+                message={corporate("whatsappMessage")}
+                className={cn(buttonVariants(), "min-h-11 text-white")}
+              >
+                <MessageCircle aria-hidden="true" />
+                {corporate("cta")}
+              </AgencyContactCta>
+              <Link
+                href="/es/empresas"
+                hrefLang="es"
+                className={buttonVariants({ variant: "outline", className: "min-h-11" })}
+              >
+                {corporate("enterpriseCta")}
+                <ArrowRight aria-hidden="true" />
+              </Link>
+            </div>
           </div>
           <ul className="grid gap-2.5 text-sm">
             {corporateFeatures.map((feature) => (
@@ -310,6 +320,13 @@ export default function PricingClient({
                 {feature}
               </li>
             ))}
+            <li className="mt-1 flex items-start gap-2 border-t border-border pt-3">
+              <Headset className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+              <div>
+                <p className="font-semibold">{corporate("supportTitle")}</p>
+                <p className="mt-0.5 leading-relaxed text-muted-foreground">{corporate("supportDescription")}</p>
+              </div>
+            </li>
           </ul>
         </article>
 
