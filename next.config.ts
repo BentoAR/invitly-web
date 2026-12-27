@@ -14,6 +14,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/a-medida",
+        destination: "/es/a-medida",
+        permanent: true,
+      },
+      {
         source: "/pricing",
         destination: "/es/pricing",
         permanent: true,

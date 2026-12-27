@@ -5,6 +5,7 @@ import { TEMPLATE_DETAIL_SLUGS } from "@/src/content/templateDetails";
 const STATIC_PAGES = [
   { path: "", changeFrequency: "weekly" as const, priority: 1 },
   { path: "/templates", changeFrequency: "daily" as const, priority: 0.9 },
+  { path: "/a-medida", changeFrequency: "monthly" as const, priority: 0.8 },
   { path: "/pricing", changeFrequency: "monthly" as const, priority: 0.9 },
   { path: "/contact", changeFrequency: "monthly" as const, priority: 0.7 },
 ];

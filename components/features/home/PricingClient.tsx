@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ArrowRight, Check, Headset, MessageCircle, X } from "lucide-react";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { AgencyContactCta } from "@/components/features/agencias/AgencyContactCta";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
@@ -278,12 +278,14 @@ export default function PricingClient({
                 ))}
               </ul>
               <Link
-                href={`/${locale}/templates`}
+                href={`/${locale}/${plan.code === "CUSTOMIZED" ? "a-medida" : "templates"}`}
                 onClick={() => analytics.planSelected(plan.name, plan.code)}
+                className={buttonVariants({
+                  variant: plan.featured ? "default" : "outline",
+                  className: "h-auto min-h-11 w-full text-center whitespace-normal",
+                })}
               >
-                <Button className="min-h-11 w-full" variant={plan.featured ? "default" : "outline"}>
-                  {plan.cta}
-                </Button>
+                {plan.cta}
               </Link>
             </div>
           ))}
