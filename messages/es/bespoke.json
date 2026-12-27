@@ -1,0 +1,41 @@
+{
+  "Bespoke": {
+    "title": "Invitaciones a medida",
+    "description": "Diseñamos invitaciones digitales a medida con ilustraciones y animaciones para tu evento. Conocé nuestro trabajo y contanos tu idea.",
+    "headline": "Si lo podés imaginar, podemos hacerlo.",
+    "intro": "Diseñamos tu invitación desde cero, con ilustraciones y animaciones que cuentan tu historia.",
+    "seeProject": "Conocé {name}",
+    "explore": "Explorar invitación",
+    "watchVideo": "Ver video",
+    "play": "Reproducir vista previa",
+    "pause": "Pausar vista previa",
+    "hechizo": {
+      "name": "Hechizo",
+      "subtitle": "Una boda inspirada en Harry Potter",
+      "story": "Un mapa se despliega para anunciar la boda. El pasaje de tren te guía hasta el salón y las huellas de la pareja se cruzan donde confirmás tu asistencia.",
+      "preview": "Vista previa de Hechizo, una invitación de boda inspirada en Harry Potter"
+    },
+    "process": {
+      "title": "Cómo creamos tu invitación",
+      "steps": [
+        {
+          "title": "Nos contás tu idea",
+          "text": "Puede ser una película que amás, el lugar donde se conocieron o un recuerdo que querés compartir."
+        },
+        {
+          "title": "Diseñamos tu universo",
+          "text": "Definimos los colores, las ilustraciones y los detalles que van a acompañar a tus invitados en cada sección."
+        },
+        {
+          "title": "Le damos vida",
+          "text": "Sumamos movimiento y conectamos el mapa, la música y la confirmación de asistencia. Te queda un link listo para compartir."
+        }
+      ]
+    },
+    "closing": "Esto es solo una muestra de lo que podemos diseñar para vos.",
+    "contact": "Contanos tu idea",
+    "whatsapp": "Contanos tu idea por WhatsApp",
+    "message": "¡Hola, Bento! Vi {name} y quiero contarles mi idea para una invitación a medida.",
+    "closingMessage": "¡Hola, Bento! Quiero contarles mi idea para una invitación a medida."
+  }
+}

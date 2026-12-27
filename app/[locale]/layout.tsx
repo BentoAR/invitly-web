@@ -34,8 +34,7 @@ const inter = Inter({
   variable: "--font-inter",
   preload: true,
   adjustFontFallback: true,
-  // Limitar a los pesos que Tailwind usa realmente
-  weight: ["400", "500", "600", "700"],
+  weight: "variable",
 });
 
 export async function generateMetadata({

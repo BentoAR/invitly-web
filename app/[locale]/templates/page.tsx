@@ -3,6 +3,8 @@ import { TemplatesHeader } from "@/components/features/templates/TemplatesHeader
 import { TemplatesGrid } from "@/components/features/templates/TemplatesGrid";
 import { CategorySelect } from "@/components/features/templates/CategorySelect";
 import { getTranslations } from "next-intl/server";
+import Link from "next/link";
+import { ArrowUpRight, Sparkles } from "lucide-react";
 import type { Metadata } from "next";
 import { generatePageMetadata, siteConfig } from "@/src/utils/metadata";
 import StructuredData from "@/components/shared/StructuredData";
@@ -114,9 +116,24 @@ export default async function Templates({
           description={t("featuredDescription")}
         />
         <HydrationBoundary state={dehydrate(queryClient)}>
-          <Suspense fallback={<div className="h-12 bg-muted/50 rounded-lg animate-pulse w-60" />}>
-            <CategorySelect />
-          </Suspense>
+          <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+            <Suspense fallback={<div className="h-12 bg-muted/50 rounded-lg animate-pulse w-60" />}>
+              <CategorySelect />
+            </Suspense>
+            <Link
+              href={`/${locale}/a-medida`}
+              className="group flex items-center gap-3 rounded-2xl bg-[var(--bento-cream)] px-4 py-3 text-[var(--bento-ink)] transition-colors hover:bg-[var(--bento-peach)] md:ml-auto md:shrink-0 dark:bg-orange-300/10 dark:text-orange-50 dark:hover:bg-orange-300/15"
+            >
+              <Sparkles className="size-5 shrink-0 text-[var(--bento-orange-deep)] dark:text-orange-300" strokeWidth={1.5} aria-hidden="true" />
+              <span className="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-4">
+                <span className="font-display text-lg leading-tight tracking-tight">{t("customPrompt")}</span>
+                <span className="inline-flex items-center gap-1 text-sm font-medium underline-offset-4 group-hover:underline">
+                  {t("customCta")}
+                  <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
+                </span>
+              </span>
+            </Link>
+          </div>
           <TemplatesGrid />
         </HydrationBoundary>
         <div className="mx-auto mt-16 max-w-3xl text-center">

@@ -16,6 +16,7 @@ import {
 const LiveDemo = lazy(() => import("@/components/features/home/LiveDemo"));
 const DashboardShowcase = lazy(() => import("@/components/features/home/DashboardShowcase"));
 const TemplatesSection = lazy(() => import("@/components/features/home/TemplatesSection"));
+const Showcase = lazy(() => import("@/components/features/bespoke/Showcase"));
 const WhatYouCanTry = lazy(() => import("@/components/features/home/WhatYouCanTry"));
 const Pricing = lazy(() => import("@/components/features/home/Pricing"));
 const RiskReversal = lazy(() => import("@/components/features/home/RiskReversal"));
@@ -97,6 +98,7 @@ export async function generateMetadata({
  *
  *   1  Hero              → podés empezar gratis
  *   2  Templates         → cómo se va a ver el mío
+ *      A medida         → qué podemos diseñar desde cero
  *   3  Modo prueba       → qué puedo hacer antes de pagar
  *   4  Problema          → por qué te importa
  *   5  Demo interactiva  → cómo se siente (evento publicado de muestra)
@@ -140,6 +142,10 @@ export default async function Home({
 
       <Suspense fallback={<TemplatesSectionSkeleton />}>
         <TemplatesSection />
+      </Suspense>
+
+      <Suspense fallback={<FeaturesSkeleton />}>
+        <Showcase locale={locale} home />
       </Suspense>
 
       <WhatYouCanTry />

@@ -1,0 +1,41 @@
+{
+  "Bespoke": {
+    "title": "Custom invitations",
+    "description": "We design custom digital invitations with illustrations and animations for your event. Explore our work and tell us your idea.",
+    "headline": "If you can imagine it, we can make it.",
+    "intro": "We design your invitation from scratch, with illustrations and animation that tell your story.",
+    "seeProject": "Discover {name}",
+    "explore": "Explore invitation",
+    "watchVideo": "Watch video",
+    "play": "Play preview",
+    "pause": "Pause preview",
+    "hechizo": {
+      "name": "Hechizo",
+      "subtitle": "A wedding inspired by Harry Potter",
+      "story": "A map unfolds to announce the wedding. A train ticket guides you to the venue and the couple’s footsteps cross where you RSVP.",
+      "preview": "Preview of Hechizo, a Harry Potter-inspired wedding invitation"
+    },
+    "process": {
+      "title": "How we create your invitation",
+      "steps": [
+        {
+          "title": "Share your idea",
+          "text": "It could be a movie you love, the place where you met or a memory you want to share."
+        },
+        {
+          "title": "We design your world",
+          "text": "We choose the colors, illustrations and details that will guide your guests through every section."
+        },
+        {
+          "title": "We bring it to life",
+          "text": "We add motion and connect the map, music and RSVP form. You get a single link ready to share."
+        }
+      ]
+    },
+    "closing": "This is just a glimpse of what we can design for you.",
+    "contact": "Tell us your idea",
+    "whatsapp": "Share your idea on WhatsApp",
+    "message": "Hi Bento! I saw {name} and want to share my idea for a custom invitation.",
+    "closingMessage": "Hi Bento! I’d like to share my idea for a custom invitation."
+  }
+}
