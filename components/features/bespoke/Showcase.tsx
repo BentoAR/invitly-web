@@ -27,7 +27,8 @@ export default async function Showcase({ locale, home = false }: { locale: strin
   const projects = [
     {
       slug: "hechizo",
-      previewVersion: 3,
+      videoSrc: "https://invitation-bucket-aws.s3.us-east-2.amazonaws.com/media/videos/portfolio/hechizo/preview-a9a51f59.mp4",
+      poster: "poster.webp?v=3",
       background: "map.webp",
       ornament: "snitch.webp",
       demo: portfolioDemo(process.env.HECHIZO_PORTFOLIO_DEMO_URL),
@@ -35,10 +36,9 @@ export default async function Showcase({ locale, home = false }: { locale: strin
   ] as const;
   const selection = home ? projects.slice(0, 1) : projects;
 
-  return selection.map(({ slug, previewVersion, background, ornament, demo }, index) => {
+  return selection.map(({ slug, videoSrc, poster, background, ornament, demo }, index) => {
     const directory = "/a-medida/" + slug;
-    const videoSrc = `${directory}/preview.mp4?v=${previewVersion}`;
-    const posterSrc = `${directory}/poster.webp?v=${previewVersion}`;
+    const posterSrc = `${directory}/${poster}`;
     const demoUrl = demo ?? videoSrc;
     const action = t(demo ? "explore" : "watchVideo");
     const name = t(slug + ".name");

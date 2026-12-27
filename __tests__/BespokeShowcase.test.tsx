@@ -5,7 +5,7 @@ jest.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 jest.mock("@/utils/analytics", () => ({ analytics: {} }));
 
 const originalUrl = process.env.HECHIZO_PORTFOLIO_DEMO_URL;
-const video = "/a-medida/hechizo/preview.mp4?v=3";
+const video = "https://invitation-bucket-aws.s3.us-east-2.amazonaws.com/media/videos/portfolio/hechizo/preview-a9a51f59.mp4";
 const poster = "/a-medida/hechizo/poster.webp?v=3";
 const localDemo = "http://localhost:5196/demo/hechizo?embed=1";
 const portfolioDemo = "https://example.org/portfolio/hechizo";
