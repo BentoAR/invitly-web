@@ -1,8 +1,12 @@
+import { ArrowDown } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 
+import { getTranslations } from "next-intl/server";
+
+import { TemplateStationery } from "@/components/features/templates/TemplateStationery";
 import { Container } from "@/components/shared/Container";
 import StructuredData from "@/components/shared/StructuredData";
 import { generatePageMetadata, siteConfig } from "@/src/utils/metadata";
@@ -26,7 +30,7 @@ export const revalidate = 3600;
  * FICHA DE PLANTILLA — contrato de dirección
  * ─────────────────────────────────────────────────────────────────────────────
  * THESIS: cada ficha adopta el mundo cromático de la plantilla que presenta,
- *   en vez de mostrar 17 diseños distintos dentro del mismo marco neutro. La
+ *   en vez de mostrar todos los diseños dentro del mismo marco neutro. La
  *   paleta es CONTENIDO, con sus hex reales, porque lo único que diferencia a
  *   una plantilla de otra es su color y su carácter. Rechaza el default de
  *   "product detail page": screenshot a la izquierda, bullets a la derecha.
@@ -34,9 +38,8 @@ export const revalidate = 3600;
  * OWN-WORLD: el sistema Bento sin tocar — tinta #200041, Playfair en clamps
  *   grandes con tracking negativo, Inter en el cuerpo, eyebrow mono en
  *   mayúsculas a 0.3em en bronce #bc8129, filete bronce, naranja #FFA459 como
- *   única acción primaria. La extensión es UNA sola región nueva: el "plate",
- *   cuyo fondo es el color real del template. El cromo Bento nunca cambia de
- *   color; solo el plate lo hace.
+ *   única acción primaria. Los fondos de la invitación y de las piezas
+ *   para imprimir toman los colores del diseño elegido.
  *
  * STORY: alguien llega desde Google buscando un look ("invitaciones acuarela").
  *   Ve el diseño a escala en sus colores reales, entiende para qué evento es y
@@ -122,7 +125,7 @@ export async function generateMetadata({
 }
 
 /**
- * Ficha técnica, no contenido. Es idéntica en las 17 fichas a propósito: es
+ * Ficha técnica, no contenido. Es idéntica en todas las fichas a propósito: es
  * verdad común a todo el catálogo, y sirve para que quien cae de Google en una
  * plantilla suelta entienda que atrás hay algo más que una imagen linda. Se
  * mantiene deliberadamente compacta para no competir con lo único propio de
@@ -151,6 +154,7 @@ export default async function TemplateDetailPage({
     notFound();
   }
 
+  const stationery = await getTranslations({ locale, namespace: "Templates.stationery" });
   const categoryName = template.category?.display_name ?? "Eventos";
   const categoryKey = template.category?.key;
   const darkPlate = isDarkPlate(detail.plate);
@@ -234,9 +238,16 @@ export default async function TemplateDetailPage({
             >
               {template.display_name}
             </h1>
+            <a
+              href="#para-imprimir"
+              className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-[var(--bento-ink)] underline decoration-[#bc8129] underline-offset-4 hover:decoration-2 focus-visible:outline-2"
+            >
+              {stationery("link")}
+              <ArrowDown size={16} aria-hidden="true" />
+            </a>
           </header>
 
-          {/* El plate — única región que toma el color del template */}
+          {/* Vista de la invitación */}
           <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <figure
               className="grain relative overflow-hidden rounded-3xl"
@@ -369,6 +380,7 @@ export default async function TemplateDetailPage({
             </section>
           </div>
         </div>
+        <TemplateStationery slug={slug} name={template.display_name} plate={detail.plate} />
       </Container>
 
       {siblings.length > 0 ? (

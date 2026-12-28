@@ -72,6 +72,9 @@ export const analytics = {
   templateDemoClicked: (templateName: string, category?: string) =>
     track('Template Demo Clicked', { template_name: templateName, template_category: category ?? '' }),
 
+  printPreviewOpened: (templateName: string, resource: 'table_cards' | 'place_cards' | 'thank_you_tags') =>
+    trackMixpanel('Print Preview Opened', { template_name: templateName, resource }),
+
   templateSelected: (templateName: string, category?: string) =>
     track('Template Selected', { template_name: templateName, template_category: category ?? '' }),
 
