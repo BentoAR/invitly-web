@@ -99,6 +99,26 @@ const TEMPLATE_DETAILS: Record<string, Omit<TemplateDetail, "slug">> = {
       { hex: "#D2AAA5", label: "Terracota pálido" },
     ],
   },
+  olivo: {
+    plate: "#E9E6DC",
+    description:
+      "Una invitación de boda en papel marfil. Las ramas de olivo en acuarela enmarcan los nombres, con detalles en verde suave y azul tinta.",
+    palette: [
+      { hex: "#788466", label: "Verde oliva" },
+      { hex: "#F7F3E9", label: "Marfil" },
+      { hex: "#173A55", label: "Azul tinta" },
+    ],
+  },
+  "jardin-de-epoca": {
+    plate: "#ECE8DF",
+    description:
+      "Una carta de época para celebrar tus 15. Rosas, arcos grabados y un camafeo enmarcan la invitación en tonos marfil, azul y lavanda.",
+    palette: [
+      { hex: "#6D87AD", label: "Azul empolvado" },
+      { hex: "#F7F1E4", label: "Marfil" },
+      { hex: "#C9BDD9", label: "Lavanda" },
+    ],
+  },
   shimmer: {
     plate: "#FAFAFA",
     description:
@@ -205,8 +225,9 @@ const TEMPLATE_DETAILS: Record<string, Omit<TemplateDetail, "slug">> = {
 export const TEMPLATE_DETAIL_SLUGS = Object.keys(TEMPLATE_DETAILS);
 
 export function getTemplateDetail(slug: string): TemplateDetail | null {
+  if (!Object.hasOwn(TEMPLATE_DETAILS, slug)) return null;
   const detail = TEMPLATE_DETAILS[slug];
-  return detail ? { slug, ...detail } : null;
+  return { slug, ...detail };
 }
 
 /**
