@@ -286,6 +286,10 @@
             "included": true
           },
           {
+            "label": "Printable table signs, place cards and tags",
+            "included": true
+          },
+          {
             "label": "Automatic RSVP",
             "included": true
           },
@@ -395,6 +399,7 @@
       "supportDescription": "We help your team get started. We show them how to use Bento, add guests, and track RSVPs.",
       "features": [
         "Invitation designed to match your brand",
+        "Printable table signs, place cards and tags",
         "Custom RSVP questions",
         "ID verification against your guest list",
         "Configurable number of additional guests",

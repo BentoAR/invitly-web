@@ -17,7 +17,7 @@
     "stationery": {
       "link": "View included stationery",
       "title": "{name} stationery",
-      "included": "Included in every plan",
+      "included": "Included in all paid plans",
       "description": "Find the print-ready A4 PDFs in your event’s Downloads section. Place cards can show each guest’s name and, if your plan includes Tables, their assigned table.",
       "table": "Table sign",
       "place": "Place card",

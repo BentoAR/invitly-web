@@ -17,7 +17,7 @@
     "stationery": {
       "link": "Ver diseños para imprimir",
       "title": "{name} para imprimir",
-      "included": "En todos los planes",
+      "included": "En todos los planes pagos",
       "description": "En Descargables de tu evento tenés los PDF para imprimir en A4. Las tarjetas de lugar pueden llevar el nombre de cada invitado y, si tu plan incluye Mesas, su mesa asignada.",
       "table": "Cartel de mesa",
       "place": "Tarjeta de lugar",

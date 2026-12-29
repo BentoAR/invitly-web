@@ -63,7 +63,7 @@ it("amplía la pieza elegida y devuelve el foco al cerrar con Escape", async () 
   const section = screen.getByRole("region", { name: "Corona para imprimir" });
   expect(section).toHaveAttribute("id", "para-imprimir");
   expect(section.querySelector("#papeleria")).toHaveAttribute("aria-hidden", "true");
-  expect(within(section).getByText("En todos los planes")).toBeVisible();
+  expect(within(section).getByText("En todos los planes pagos")).toBeVisible();
   expect(within(section).getAllByRole("button")).toHaveLength(3);
   const trigger = within(section).getByRole("button", { name: /Ampliar Tarjeta de lugar/ });
   await user.click(trigger);
