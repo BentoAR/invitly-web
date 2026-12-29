@@ -14,6 +14,17 @@
     "error": "Error al cargar las invitaciones",
     "noResults": "No se encontraron invitaciones con los filtros seleccionados",
     "retry": "Intentar de nuevo",
+    "stationery": {
+      "link": "Ver diseños para imprimir",
+      "title": "{name} para imprimir",
+      "included": "En todos los planes pagos",
+      "description": "En Descargables de tu evento tenés los PDF para imprimir en A4. Las tarjetas de lugar pueden llevar el nombre de cada invitado y, si tu plan incluye Mesas, su mesa asignada.",
+      "table": "Cartel de mesa",
+      "place": "Tarjeta de lugar",
+      "thanks": "Etiqueta de agradecimiento",
+      "zoom": "Ampliar {piece}",
+      "close": "Cerrar vista previa"
+    },
     "tags": {
       "Interactiva": "Interactiva",
       "Con música": "Con música",

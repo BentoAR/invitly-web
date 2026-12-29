@@ -286,6 +286,10 @@
             "included": true
           },
           {
+            "label": "Carteles de mesa, tarjetas y etiquetas para imprimir",
+            "included": true
+          },
+          {
             "label": "RSVP automático",
             "included": true
           },
@@ -395,6 +399,7 @@
       "supportDescription": "Acompañamos a tu equipo en la puesta en marcha. Les mostramos cómo usar Bento, cargar invitados y seguir las confirmaciones.",
       "features": [
         "Invitación diseñada con la identidad de tu marca",
+        "Carteles de mesa, tarjetas y etiquetas para imprimir",
         "Preguntas personalizadas al confirmar asistencia",
         "Validación de DNI contra la lista de invitados",
         "Cantidad de acompañantes configurable",

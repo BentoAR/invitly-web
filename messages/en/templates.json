@@ -14,6 +14,17 @@
     "error": "Error loading invitations",
     "noResults": "No invitations found with the selected filters",
     "retry": "Try again",
+    "stationery": {
+      "link": "View included stationery",
+      "title": "{name} stationery",
+      "included": "Included in all paid plans",
+      "description": "Find the print-ready A4 PDFs in your event’s Downloads section. Place cards can show each guest’s name and, if your plan includes Tables, their assigned table.",
+      "table": "Table sign",
+      "place": "Place card",
+      "thanks": "Thank-you tag",
+      "zoom": "Enlarge {piece}",
+      "close": "Close preview"
+    },
     "tags": {
       "Interactiva": "Interactive",
       "Con música": "With music",

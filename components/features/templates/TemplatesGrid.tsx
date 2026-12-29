@@ -105,14 +105,14 @@ function TemplateCard({ template, t }: { template: Template; t: ReturnType<typeo
           style={{ fontSize: "0.95rem", color: "#200041", letterSpacing: "-0.01em" }}
         >
           {detailHref ? (
-            <a href={detailHref} className="underline-offset-4 transition-colors hover:text-primary hover:underline">
+            <a href={detailHref} className="underline-offset-4 transition-colors after:absolute after:inset-0 after:rounded-2xl hover:text-primary hover:underline focus-visible:after:ring-2 focus-visible:after:ring-inset">
               {template.display_name}
             </a>
           ) : (
             template.display_name
           )}
         </h3>
-        <Button asChild size="sm" className="mt-4 w-full rounded-full bg-[var(--bento-orange)] px-2 text-xs text-white hover:bg-[var(--bento-orange-deep)] hover:text-white md:px-3 md:text-sm">
+        <Button asChild size="sm" className="relative mt-4 w-full rounded-full bg-[var(--bento-orange)] px-2 text-xs text-white hover:bg-[var(--bento-orange-deep)] hover:text-white md:px-3 md:text-sm">
           <a
             href={getPersonalizationHref(template.name, "catalog")}
             onClick={() => {
@@ -128,7 +128,7 @@ function TemplateCard({ template, t }: { template: Template; t: ReturnType<typeo
           href={`https://inv.bento.com.ar/demo/${template.name}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-3 inline-flex w-full items-center justify-center gap-1.5 text-xs font-medium text-[var(--bento-ink)] underline-offset-4 transition-colors hover:text-[var(--bento-orange-deep)] hover:underline"
+          className="relative mt-3 inline-flex w-full items-center justify-center gap-1.5 text-xs font-medium text-[var(--bento-ink)] underline-offset-4 transition-colors hover:text-[var(--bento-orange-deep)] hover:underline"
           onClick={() => analytics.templateDemoClicked(template.name, template.category?.display_name)}
         >
           <Play size={10} fill="currentColor" />
