@@ -477,6 +477,7 @@
     "contactDialogTitle": "Contactanos"
   },
   "TemplatesSection": {
+    "empty": "Por ahora no hay diseños disponibles.",
     "badge": "Diseños únicos",
     "title": "Elegí el diseño de tu invitación",
     "subtitle": "Explorá los diseños y elegí el que va con tu evento. Podés probarlo gratis antes de publicarlo."

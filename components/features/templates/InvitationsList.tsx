@@ -1,6 +1,7 @@
 "use client";
 
-import { Template } from "@/utils/types";
+import { useSyncExternalStore } from "react";
+import type { Template } from "@/utils/types";
 import Image from "next/image";
 import Link from "next/link";
 import { useTranslations, useLocale } from "next-intl";
@@ -10,224 +11,52 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 
 import { InvitationsListSkeleton } from "@/components/shared/skeletons/InvitationsListSkeleton";
+import { EmptyState } from "@/components/shared/states/EmptyState";
+import { ErrorState } from "@/components/shared/states/ErrorState";
 import { Button } from "@/components/ui/button";
 import { useTemplates } from "@/hooks/useTemplates";
 import { analytics } from "@/utils/analytics";
+import { HOME_PREVIEW_COUNT } from "@/src/config/templates";
 import { getPersonalizationHref } from "@/src/config/personalization";
 
-/**
- * ─────────────────────────────────────────────────────────────────────────────
- * PREVIEWS DE PLANTILLAS EN LA HOME
- * ─────────────────────────────────────────────────────────────────────────────
- * Historia de este componente, para que no se vuelva atrás por accidente:
- *
- * 1. Carrusel horizontal con pin de ScrollTrigger + `containerAnimation`.
- *    Obligaba a `height: 100vh`, que obligaba al `md:-mt-[100vh]` de la sección
- *    contenedora — ese margen negativo es el que tapaba el resto de la home.
- *
- * 2. Bento grid asimétrico. Resolvió el solapamiento pero no se apreciaba
- *    ningún diseño: las `preview_url` son capturas de celular de ~1358×2150
- *    (relación 0.63). En un tile chico y encima con degradado oscuro, una
- *    invitación se ve como un rectángulo de color.
- *
- * 3. Esta versión. Tres decisiones, todas al servicio de que el diseño SE VEA:
- *      · Una selección acotada de previews. La home no es el catálogo; su
- *        trabajo es que alguien diga "ah, así se va a ver la mía".
- *      · Relación de aspecto NATURAL de la imagen. Sin recorte: se ve la
- *        portada completa, que es lo que hace elegir un diseño.
- *      · Nombre, categoría y acciones DEBAJO de la imagen. El degradado negro
- *        encima tapaba justo el tercio inferior del diseño.
- *      · Composición editorial: el diseño central lidera y los laterales lo
- *        acompañan. En mobile se exploran con scroll horizontal nativo.
- *
- * Cero JavaScript de animación.
- * ─────────────────────────────────────────────────────────────────────────────
- */
-
 const DEMO_BASE_URL = "https://inv.bento.com.ar/demo";
-const TEMPLATE_PREVIEW_BASE =
-  "https://invitation-bucket-aws.s3.us-east-2.amazonaws.com/templates-preview";
+const MOBILE_QUERY = "(width < 640px)";
 
-/** Relación real de las capturas que sirve la API. Evita cualquier recorte. */
-const PREVIEW_ASPECT = "1358 / 2150";
-
-const HOME_PREVIEW_COUNT = 5;
-
-const FALLBACK_TEMPLATE_DATA = [
-  {
-    id: "home-confetti",
-    name: "confetti-pop",
-    display_name: "Confetti",
-    categoryKey: "birthday",
-    preview_url: `${TEMPLATE_PREVIEW_BASE}/Confetti.webp`,
-  },
-  {
-    id: "home-phantom",
-    name: "phantom",
-    display_name: "Phantom",
-    categoryKey: "quinces",
-    preview_url: `${TEMPLATE_PREVIEW_BASE}/Phantom.webp`,
-  },
-  {
-    id: "home-autumn",
-    name: "autumn",
-    display_name: "Otoño",
-    categoryKey: "wedding",
-    preview_url: `${TEMPLATE_PREVIEW_BASE}/Autumn.webp`,
-  },
-  {
-    id: "home-blush",
-    name: "blush",
-    display_name: "Blush",
-    categoryKey: "quinces",
-    preview_url: `${TEMPLATE_PREVIEW_BASE}/Blush.webp`,
-  },
-  {
-    id: "home-noir",
-    name: "corporate-noir",
-    display_name: "Noir",
-    categoryKey: "corporate",
-    preview_url: `${TEMPLATE_PREVIEW_BASE}/Noir.webp`,
-  },
-] as const;
-
-const FALLBACK_CATEGORY_NAMES = {
-  es: {
-    birthday: "Cumpleaños",
-    quinces: "15 años",
-    wedding: "Boda",
-    corporate: "Corporativos",
-  },
-  en: {
-    birthday: "Birthday",
-    quinces: "Quinceañera",
-    wedding: "Wedding",
-    corporate: "Corporate",
-  },
-} as const;
-
-function getFallbackTemplates(locale: string): Template[] {
-  const labels = locale === "es" ? FALLBACK_CATEGORY_NAMES.es : FALLBACK_CATEGORY_NAMES.en;
-
-  return FALLBACK_TEMPLATE_DATA.map((template) => ({
-    id: template.id,
-    name: template.name,
-    display_name: template.display_name,
-    preview_url: template.preview_url,
-    category: {
-      id: `home-${template.categoryKey}`,
-      key: template.categoryKey,
-      display_name: labels[template.categoryKey],
-    },
-  }));
+function subscribeToViewport(onChange: () => void) {
+  const query = window.matchMedia(MOBILE_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
 }
 
-/**
- * Orden editorial de la home: cumpleanos, XV, boda, XV y corporativo.
- * Los nombres preferidos mantienen el resultado estable aunque cambie el orden
- * de respuesta de la API. La categoria funciona como fallback mientras un
- * template preferido (por ejemplo Meadow en QA) todavia no este publicado.
- */
-const CURATED_TEMPLATE_SLOTS = [
-  { names: ["confetti-pop", "flowers", "carousel"], categoryKey: "birthday" },
-  { names: ["meadow", "phantom", "disco", "blush"], categoryKey: "quinces" },
-  { names: ["autumn"], categoryKey: "wedding" },
-  { names: ["shimmer", "disco", "blush", "phantom"], categoryKey: "quinces" },
-  { names: ["corporate-noir", "corporate-summit"], categoryKey: "corporate" },
-] as const;
-
-const DESKTOP_STEP_CLASSES = [
-  "lg:mt-16",
-  "lg:mt-8",
-  "lg:mt-0",
-  "lg:mt-8",
-  "lg:mt-16",
-] as const;
-
-function curateHomeTemplates(invitations: Template[]): Template[] {
-  const usedIds = new Set<Template["id"]>();
-
-  return CURATED_TEMPLATE_SLOTS.flatMap(({ names, categoryKey }) => {
-    const preferredTemplate = names.reduce<Template | undefined>(
-      (match, name) =>
-        match ??
-        invitations.find(
-          (invitation) => invitation.name === name && !usedIds.has(invitation.id)
-        ),
-      undefined
-    );
-    const categoryFallback = invitations.find(
-      (invitation) =>
-        invitation.category?.key === categoryKey && !usedIds.has(invitation.id)
-    );
-    const anyFallback = invitations.find((invitation) => !usedIds.has(invitation.id));
-    const selectedTemplate = preferredTemplate ?? categoryFallback ?? anyFallback;
-
-    if (!selectedTemplate) return [];
-
-    usedIds.add(selectedTemplate.id);
-    return [selectedTemplate];
-  });
-}
-
-interface TemplatePreviewCardProps {
-  invitation: Template;
-  index: number;
-  isMobile?: boolean;
-  viewDemo: string;
-  get: string;
-}
-
-function TemplatePreviewCard({
-  invitation,
-  index,
-  isMobile = false,
-  viewDemo,
-  get,
-}: TemplatePreviewCardProps) {
-  const isFeatured = index === 2;
-  const stepClass = DESKTOP_STEP_CLASSES[index] ?? "lg:mt-16";
+function TemplatePreviewCard({ invitation, index }: { invitation: Template; index: number }) {
+  const t = useTranslations("Templates");
 
   return (
-    <article
-      className={`group flex h-full flex-col ${isMobile ? "" : stepClass}`}
-    >
+    <article className="group flex h-full min-w-0 flex-col">
       <div
-        className="relative w-full overflow-hidden rounded-2xl transition-transform duration-500 ease-out motion-reduce:transition-none group-hover:-translate-y-1"
-        style={{
-          boxShadow: isFeatured
-            ? "0 24px 56px rgba(32, 0, 65, 0.15)"
-            : "0 14px 38px rgba(32, 0, 65, 0.1)",
-        }}
+        className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-[#F5F1E8] shadow-[0_14px_38px_rgba(32,0,65,0.1)] motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:-translate-y-1"
       >
-        <div
-          className="relative w-full overflow-hidden rounded-2xl"
-          style={{ aspectRatio: PREVIEW_ASPECT, backgroundColor: "#F5F1E8" }}
-        >
-          {invitation.preview_url && (
-            <Image
-              src={invitation.preview_url}
-              alt={`Invitación digital ${invitation.display_name} — ${
-                invitation.category?.display_name ?? ""
-              }`}
-              fill
-              className="object-contain transition-transform duration-700 ease-out motion-reduce:transition-none group-hover:scale-[1.015]"
-              sizes="(max-width: 640px) 78vw, (max-width: 1024px) 30vw, 20vw"
-              unoptimized
-            />
-          )}
-        </div>
+        {invitation.preview_url && (
+          <Image
+            src={invitation.preview_url}
+            alt={invitation.display_name}
+            fill
+            className="object-contain"
+            sizes="(max-width: 639px) 78vw, (max-width: 1023px) 45vw, (max-width: 1500px) 22vw, 305px"
+            unoptimized
+          />
+        )}
       </div>
 
-      <div className="mt-5 px-1">
+      <div className="mt-5 flex flex-1 flex-col justify-between px-1">
         <div className="mb-4 flex items-end justify-between gap-4">
-          <div>
+          <div className="min-w-0 [overflow-wrap:anywhere]">
             <p
               className="font-mono uppercase mb-1.5"
               style={{
                 fontSize: "0.6rem",
                 letterSpacing: "0.26em",
-                color: "rgba(32, 0, 65, 0.48)",
+                color: "rgba(32, 0, 65, 0.64)",
               }}
             >
               {invitation.category?.display_name}
@@ -235,7 +64,7 @@ function TemplatePreviewCard({
             <h3
               className="font-display font-normal leading-tight"
               style={{
-                fontSize: isFeatured ? "1.55rem" : "1.35rem",
+                fontSize: "1.4rem",
                 color: "#200041",
                 letterSpacing: "-0.015em",
               }}
@@ -268,19 +97,19 @@ function TemplatePreviewCard({
                 analytics.personalizationStarted(invitation.name, invitation.category?.display_name, "home_templates");
               }}
             >
-              {get}
-              <ArrowRight className="transition-transform group-hover/action:translate-x-0.5" size={13} strokeWidth={2.5} aria-hidden="true" />
+              {t("get")}
+              <ArrowRight className="motion-safe:transition-transform motion-safe:group-hover/action:translate-x-0.5" size={13} strokeWidth={2.5} aria-hidden="true" />
             </a>
           </Button>
           <a
             href={`${DEMO_BASE_URL}/${invitation.name}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-9 items-center justify-center gap-1.5 text-xs font-medium text-[var(--bento-ink)] underline-offset-4 transition-colors hover:text-[var(--bento-orange-deep)] hover:underline"
+            className="inline-flex min-h-11 items-center justify-center gap-1.5 text-xs font-medium text-[var(--bento-ink)] underline-offset-4 transition-colors hover:text-[var(--bento-orange-deep)] hover:underline"
             onClick={() => analytics.templateDemoClicked(invitation.name, invitation.category?.display_name)}
           >
             <Play size={10} fill="currentColor" aria-hidden="true" />
-            {viewDemo}
+            {t("viewDemo")}
           </a>
         </div>
       </div>
@@ -288,47 +117,52 @@ function TemplatePreviewCard({
   );
 }
 
+function FeaturedInvitations() {
+  const t = useTranslations("Templates");
+  const section = useTranslations("TemplatesSection");
+  const { data: invitations = [], isLoading, error, refetch } = useTemplates([]);
+  const isMobile = useSyncExternalStore(
+    subscribeToViewport,
+    () => window.matchMedia(MOBILE_QUERY).matches,
+    () => false
+  );
+
+  if (isLoading) return <InvitationsListSkeleton />;
+  if (error) return <ErrorState message={t("error")} onRetry={() => refetch()} retryLabel={t("retry")} />;
+  if (!invitations.length) return <EmptyState message={section("empty")} />;
+
+  const featured = invitations.slice(0, HOME_PREVIEW_COUNT);
+
+  if (isMobile && featured.length > 1) {
+    return (
+      <Swiper slidesPerView={1.16} spaceBetween={20} grabCursor aria-label={t("featuredInvitations")}>
+        {featured.map((invitation, index) => (
+          <SwiperSlide key={invitation.id} className="!h-auto">
+            <TemplatePreviewCard invitation={invitation} index={index} />
+          </SwiperSlide>
+        ))}
+      </Swiper>
+    );
+  }
+
+  return (
+    <div className="mx-auto flex max-w-7xl flex-wrap justify-center gap-5">
+      {featured.map((invitation, index) => (
+        <div key={invitation.id} className="w-full max-w-sm sm:w-[calc(50%-0.625rem)] lg:w-[calc(25%-0.9375rem)]">
+          <TemplatePreviewCard invitation={invitation} index={index} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function InvitationsList() {
   const t = useTranslations("Templates");
   const locale = useLocale();
-  const { data: invitations = [], isLoading } = useTemplates([]);
-  const source = invitations.length > 0 ? invitations : getFallbackTemplates(locale);
-
-  const list = curateHomeTemplates(source).slice(0, HOME_PREVIEW_COUNT);
-
-  if (isLoading) return <InvitationsListSkeleton />;
 
   return (
     <div>
-      <div className="-mx-4 sm:hidden">
-        <Swiper slidesPerView={1.16} spaceBetween={20} grabCursor className="px-4 pb-6" aria-label={t("featuredInvitations")}>
-          {list.map((invitation: Template, index: number) => (
-            <SwiperSlide key={invitation.id} className="!h-auto">
-              <TemplatePreviewCard
-                invitation={invitation}
-                index={index}
-                isMobile
-                viewDemo={t("viewDemo")}
-                get={t("get")}
-              />
-            </SwiperSlide>
-          ))}
-        </Swiper>
-      </div>
-
-      <div className="hidden sm:mx-auto sm:grid sm:grid-cols-2 sm:gap-5 md:grid-cols-3 lg:max-w-7xl lg:grid-cols-5 lg:items-start lg:gap-5 lg:pt-0">
-        {list.map((invitation: Template, index: number) => {
-          return (
-            <TemplatePreviewCard
-              key={invitation.id}
-              invitation={invitation}
-              index={index}
-              viewDemo={t("viewDemo")}
-              get={t("get")}
-            />
-          );
-        })}
-      </div>
+      <FeaturedInvitations />
 
       <div
         className="mx-auto mt-12 flex max-w-5xl flex-col items-center justify-between gap-6 border-t px-2 py-8 text-center sm:flex-row sm:text-left md:mt-14"
@@ -348,7 +182,7 @@ export function InvitationsList() {
           <Link href={`/${locale}/templates`}>
             {t("seeAllCta")}
             <ArrowRight
-              className="transition-transform group-hover/action:translate-x-0.5"
+              className="motion-safe:transition-transform motion-safe:group-hover/action:translate-x-0.5"
               size={15}
               strokeWidth={2.5}
               aria-hidden="true"

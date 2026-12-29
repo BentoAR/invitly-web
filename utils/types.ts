@@ -17,4 +17,5 @@ export interface Template {
   display_name: string;
   category: TemplateCategory | null;
   preview_url: string | null;
+  priority: number;
 }

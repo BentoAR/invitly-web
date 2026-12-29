@@ -1,20 +1,13 @@
+import type { Template } from "@/utils/types";
 import apiResponse from "@/utils/api";
 import { unstable_cache } from "next/cache";
 
 export const getTemplates = async (filters?: { categories?: string[] }) => {
-  try {
-    const params: Record<string, string> = {};
-
-    if (filters?.categories && filters.categories.length > 0) {
-      params.category_id = filters.categories.join(",");
-    }
-
-    const res = await apiResponse.get("/templates", { params });
-
-    return res.data;
-  } catch (error) {
-    throw error;
-  }
+  const params = filters?.categories?.length
+    ? { category_id: filters.categories.join(",") }
+    : {};
+  const { data } = await apiResponse.get<Template[]>("/templates", { params });
+  return data;
 };
 
 /**
