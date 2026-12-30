@@ -21,9 +21,9 @@ export function useTemplates(
       );
     },
     enabled: options.enabled,
-    // Datos estáticos del CMS — staleTime alto
-    staleTime: 30 * 60 * 1000, // 30 minutos
-    gcTime: 60 * 60 * 1000, // 1 hora
+    // Revalidar también si el catálogo se hidrató con un orden anterior.
+    staleTime: 60_000,
+    refetchOnMount: "always",
   });
   return { data, isLoading, error, refetch };
 }
