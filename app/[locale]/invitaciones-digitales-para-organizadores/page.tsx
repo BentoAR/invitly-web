@@ -12,7 +12,7 @@ import {
   Ticket,
 } from "lucide-react";
 import { AgencyContactCta } from "@/components/features/agencias/AgencyContactCta";
-import { DotGrid, MeshGradient } from "@/components/features/empresas/BackgroundPatterns";
+import { DotGrid, MeshGradient } from "./BackgroundPatterns";
 import { Container } from "@/components/shared/Container";
 import { siteConfig } from "@/src/utils/metadata";
 import { AccreditationDemo } from "./AccreditationDemo";
